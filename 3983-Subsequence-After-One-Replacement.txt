@@ -1,0 +1,37 @@
+
+class Solution {
+    public boolean canMakeSubsequence(String s, String t) {
+
+        int n = s.length();
+        int m = t.length();
+
+        if (n > m) {
+            return false;
+        }
+
+        int i = 0; // Matched without replacement
+        int j = 0; // Matched with at most one replacement
+
+        for (int k = 0; k < m; k++) {
+
+            // Match using the replacement-allowed pointer
+            if (j < n && s.charAt(j) == t.charAt(k)) {
+                j++;
+            }
+
+            // Allow one character to be replaced
+            j = Math.max(j, i + 1);
+
+            // Match without replacement
+            if (i < n && s.charAt(i) == t.charAt(k)) {
+                i++;
+            }
+
+            if (j == n) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
